@@ -1,0 +1,15 @@
+<div class="fixed-bottom bg-dark text-white p-3 text-center" style="z-index: 9999;">
+    <div class="container d-flex justify-content-center align-items-center gap-3">
+        <span>
+            We use cookies to improve your experience and analyze website traffic.
+            By clicking "Accept", you agree to our use of cookies.
+        </span>
+        
+        @* Tombol Accept mengarah ke Controller *@
+        <form asp-controller="CookieConsent" asp-action="Agree" method="post">
+            <button type="submit" class="btn btn-success btn-sm fw-bold">
+                Accept All Cookies
+            </button>
+        </form>
+    </div>
+</div>

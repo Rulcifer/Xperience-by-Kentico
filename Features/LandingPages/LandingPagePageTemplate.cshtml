@@ -1,0 +1,56 @@
+@using Kickstart.Web.Features.LandingPages
+
+@model TemplateViewModel
+
+@{
+    var templateModel = Model.GetTemplateModel<LandingPageViewModel>();
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // 1. Daftar Widget
+    var allowedWidgets = new[] { "Kickstart.Widgets.Hero" };
+
+    // 2. [TAMBAHAN BARU] Daftar Section
+    // Kita izinkan section "3 Kolom" buatan kita + Section Default bawaan Kentico
+    var allowedSections = new[] { 
+        "Kickstart.Sections.ThreeColumn", 
+        "Kentico.Section.Default" 
+    };
+}
+
+@* --- BAGIAN ATAS (HEADER) --- *@
+<div class="jumbotron p-5 bg-light mb-4">
+    <div class="container">
+        <h1>Welcome!</h1>
+        <p class="lead">
+            Our motto for today is: 
+            <span style="color: blue; font-weight: bold;">
+                @templateModel.Message
+            </span>
+        </p>
+    </div>
+</div>
+
+@* --- BAGIAN UTAMA (2 KOLOM) --- *@
+<div class="container">
+    <div class="row">
+        
+        @* KOLOM KIRI: Sidebar Menu *@
+        <div class="col-md-3">
+            <h5 class="text-muted mb-3">Navigasi</h5>
+            @await Component.InvokeAsync(typeof(Kickstart.Web.Features.PageTree.PageTreeMenuViewComponent))
+        </div>
+            
+        @* KOLOM KANAN: Area Page Builder *@
+        <div class="col-md-9">
+            <div class="border p-3 rounded bg-white shadow-sm" style="min-height: 300px;">
+                <p class="text-muted small">Area Konten Utama (Drag & Drop Widget di sini):</p>
+                
+                @* 3. [UPDATE] Tambahkan allowed-sections di sini *@
+                <editable-area area-identifier="areaMain" 
+                               allowed-widgets="allowedWidgets"
+                               allowed-sections="allowedSections" /> 
+            </div>
+        </div>
+
+    </div>
+</div>

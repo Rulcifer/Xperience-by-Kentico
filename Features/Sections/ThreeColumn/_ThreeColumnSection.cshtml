@@ -1,0 +1,40 @@
+@using Kentico.PageBuilder.Web.Mvc
+@using Kickstart.Web.Features.Sections.ThreeColumn
+
+@model ComponentViewModel<ThreeColumnSectionProperties>
+
+<div class="container my-5 section-three-col">
+    
+    @* Tampilkan Judul jika diisi *@
+    @if (!string.IsNullOrEmpty(Model.Properties.Title))
+    {
+        <h3 class="text-center mb-4 text-primary">@Model.Properties.Title</h3>
+    }
+
+    <div class="row">
+        <div class="col-md-4 border-end">
+            <div class="p-2">
+                <h6 class="text-muted text-center mb-3">Zona Kiri</h6>
+                
+                @* Ini adalah keranjang tempat menaruh widget *@
+                <widget-zone zone-name="left" />
+            </div>
+        </div>
+
+        <div class="col-md-4 border-end">
+            <div class="p-2">
+                <h6 class="text-muted text-center mb-3">Zona Tengah</h6>
+                
+                <widget-zone zone-name="center" />
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="p-2">
+                <h6 class="text-muted text-center mb-3">Zona Kanan</h6>
+                
+                <widget-zone zone-name="right" />
+            </div>
+        </div>
+    </div>
+</div>

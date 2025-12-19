@@ -1,0 +1,24 @@
+@using Kickstart.Web.Features.FormComponents.Rating
+@model RatingComponent
+
+@* Tampilkan Label *@
+@if (!string.IsNullOrEmpty(Model.Properties.Label))
+{
+    <label class="form-label fw-bold">@Model.Properties.Label</label>
+}
+
+<div class="d-flex gap-3 border p-3 rounded bg-light">
+    @for (int i = 1; i <= 5; i++)
+    {
+        <div class="form-check">
+            @* asp-for="Value" otomatis menghubungkan radio button ini dengan properti Value di C# *@
+            <input class="form-check-input" type="radio" asp-for="Value" value="@i" id="rating_@i" />
+            <label class="form-check-label" for="rating_@i">
+                @i ⭐
+            </label>
+        </div>
+    }
+</div>
+
+@* Validasi Error Message *@
+<span asp-validation-for="Value" class="text-danger small"></span>

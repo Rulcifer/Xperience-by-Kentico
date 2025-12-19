@@ -1,0 +1,18 @@
+@* @using Kickstart.Web.Features.LanguageSelector
+@model IEnumerable<LanguageSelectorViewModel>
+
+<div class="dropdown">
+    <button class="btn btn-outline-light dropdown-toggle" type="button" id="langDropdown" data-bs-toggle="dropdown">
+        🌐 Bahasa
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end">
+        @foreach (var lang in Model)
+        {
+            <li>
+                <a class="dropdown-item @(lang.IsCurrent ? "active" : "")" href="@lang.Url">
+                    @lang.DisplayName
+                </a>
+            </li>
+        }
+    </ul>
+</div> *@

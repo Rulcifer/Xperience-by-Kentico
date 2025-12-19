@@ -1,0 +1,14 @@
+@{ Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<div class="container my-5 text-center">
+    <div class="alert alert-success p-5">
+        <h1 class="display-4">Welcome, @User.Identity.Name!</h1>
+        <p class="lead">Halaman ini RAHASIA. Hanya member yang sudah login yang bisa melihat ini.</p>
+        
+        <hr />
+        
+        <form asp-controller="Account" asp-action="Logout" method="post">
+            <button type="submit" class="btn btn-danger">Logout</button>
+        </form>
+    </div>
+</div>
